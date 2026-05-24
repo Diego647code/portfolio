@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cocktails de A à Z</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #f5efe3;
+    --dark: #1a1208;
+    --dark2: #2c1f0d;
+    --brown: #4a3520;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--dark);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(201,168,76,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(201,168,76,0.04) 0%, transparent 50%);
+  }
+
+  header {
+    text-align: center;
+    padding: 60px 20px 40px;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    position: relative;
+  }
+
+  header::before {
+    content: '◆ ◇ ◆';
+    display: block;
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 0.5em;
+    margin-bottom: 20px;
+    opacity: 0.7;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    letter-spacing: 0.05em;
+  }
+
+  header p {
+    font-style: italic;
+    color: rgba(245,239,227,0.55);
+    font-size: 1.1rem;
+    margin-top: 14px;
+    letter-spacing: 0.15em;
+    font-weight: 300;
+  }
+
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+    opacity: 0.5;
+  }
+  .ornament::before, .ornament::after {
+    content: '';
+    height: 1px;
+    width: 80px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .ornament::after {
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .ornament span { color: var(--gold); font-size: 0.7rem; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2px;
+    padding: 2px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: var(--dark2);
+    padding: 28px 28px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s ease;
+    cursor: default;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .card:hover {
+    background: #331e09;
+  }
+  .card:hover::before { opacity: 1; }
+
+  .letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 4.5rem;
+    font-weight: 700;
+    color: rgba(201,168,76,0.12);
+    position: absolute;
+    top: 8px;
+    right: 20px;
+    line-height: 1;
+    pointer-events: none;
+    transition: color 0.3s;
+  }
+  .card:hover .letter {
+    color: rgba(201,168,76,0.22);
+  }
+
+  .cocktail-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    color: var(--gold-light);
+    font-weight: 400;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+
+  .divider {
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.4;
+    margin-bottom: 12px;
+  }
+
+  .ingredients {
+    list-style: none;
+    font-size: 0.92rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(245,239,227,0.75);
+  }
+
+  .ingredients li {
+    padding-left: 14px;
+    position: relative;
+  }
+  .ingredients li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    opacity: 0.6;
+  }
+
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: rgba(245,239,227,0.25);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    margin-top: 2px;
+    font-style: italic;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    animation: fadeIn 0.4s ease both;
+  }
+  .card:nth-child(1)  { animation-delay: 0.02s }
+  .card:nth-child(2)  { animation-delay: 0.04s }
+  .card:nth-child(3)  { animation-delay: 0.06s }
+  .card:nth-child(4)  { animation-delay: 0.08s }
+  .card:nth-child(5)  { animation-delay: 0.10s }
+  .card:nth-child(6)  { animation-delay: 0.12s }
+  .card:nth-child(7)  { animation-delay: 0.14s }
+  .card:nth-child(8)  { animation-delay: 0.16s }
+  .card:nth-child(9)  { animation-delay: 0.18s }
+  .card:nth-child(10) { animation-delay: 0.20s }
+  .card:nth-child(11) { animation-delay: 0.22s }
+  .card:nth-child(12) { animation-delay: 0.24s }
+  .card:nth-child(13) { animation-delay: 0.26s }
+  .card:nth-child(14) { animation-delay: 0.28s }
+  .card:nth-child(15) { animation-delay: 0.30s }
+  .card:nth-child(16) { animation-delay: 0.32s }
+  .card:nth-child(17) { animation-delay: 0.34s }
+  .card:nth-child(18) { animation-delay: 0.36s }
+  .card:nth-child(19) { animation-delay: 0.38s }
+  .card:nth-child(20) { animation-delay: 0.40s }
+  .card:nth-child(21) { animation-delay: 0.42s }
+  .card:nth-child(22) { animation-delay: 0.44s }
+  .card:nth-child(23) { animation-delay: 0.46s }
+  .card:nth-child(24) { animation-delay: 0.48s }
+  .card:nth-child(25) { animation-delay: 0.50s }
+  .card:nth-child(26) { animation-delay: 0.52s }
+</style>
+</head>
+<body>
+
+<nav style="padding:16px 5vw;background:rgba(26,18,8,0.95);border-bottom:1px solid rgba(201,168,76,0.2);display:flex;align-items:center;justify-content:space-between;">
+  <a href="index.html" style="color:rgba(245,239,227,0.5);text-decoration:none;font-size:0.78rem;letter-spacing:0.2em;text-transform:uppercase;font-family:'Cormorant Garamond',serif;transition:color 0.2s;" onmouseover="this.style.color='#e2c97e'" onmouseout="this.style.color='rgba(245,239,227,0.5)'">← Portfolio</a>
+  <span style="font-family:'Cormorant Garamond',serif;font-size:0.8rem;letter-spacing:0.15em;color:rgba(201,168,76,0.5);text-transform:uppercase;">Diego Fernandez</span>
+</nav>
+
+<header>
+  <h1>Cocktails A → Z</h1>
+  <p>vingt-six recettes classiques &amp; incontournables</p>
+  <div class="ornament"><span>✦</span></div>
+</header>
+
+<div class="grid" id="cocktails"></div>
+
+<footer>26 cocktails · de l'Aperol Spritz au Zombie</footer>
+
+<script>
+const cocktails = [
+  {
+    letter: "A",
+    name: "Aperol Spritz",
+    ingredients: ["6 cl Aperol", "9 cl Prosecco", "3 cl eau gazeuse", "Glaçons", "Tranche d'orange"]
+  },
+  {
+    letter: "B",
+    name: "Bloody Mary",
+    ingredients: ["4 cl vodka", "10 cl jus de tomate", "1 cl jus de citron", "Sauce Worcestershire", "Tabasco", "Sel de céleri"]
+  },
+  {
+    letter: "C",
+    name: "Cosmopolitan",
+    ingredients: ["4 cl vodka citron", "2 cl triple sec", "2 cl jus de canneberge", "1 cl jus de citron vert"]
+  },
+  {
+    letter: "D",
+    name: "Daiquiri",
+    ingredients: ["6 cl rhum blanc", "3 cl jus de citron vert", "2 cl sirop de sucre", "Glaçons pilés"]
+  },
+  {
+    letter: "E",
+    name: "Espresso Martini",
+    ingredients: ["5 cl vodka", "3 cl liqueur de café (Kahlúa)", "3 cl expresso froid", "1 cl sirop de sucre"]
+  },
+  {
+    letter: "F",
+    name: "French 75",
+    ingredients: ["3 cl gin", "1,5 cl jus de citron", "1,5 cl sirop de sucre", "8 cl champagne", "Zeste de citron"]
+  },
+  {
+    letter: "G",
+    name: "Gin Tonic",
+    ingredients: ["5 cl gin", "15 cl tonic water", "Glaçons", "Tranche de citron vert", "Baies de genévrier (optionnel)"]
+  },
+  {
+    letter: "H",
+    name: "Harvey Wallbanger",
+    ingredients: ["4 cl vodka", "8 cl jus d'orange", "2 cl Galliano", "Glaçons", "Tranche d'orange"]
+  },
+  {
+    letter: "I",
+    name: "Irish Coffee",
+    ingredients: ["4 cl whisky irlandais", "12 cl café chaud", "1 cuillère de sucre brun", "Crème fraîche légèrement fouettée"]
+  },
+  {
+    letter: "J",
+    name: "Jungle Bird",
+    ingredients: ["4,5 cl rhum brun jamaïcain", "3 cl Campari", "1,5 cl jus de citron vert", "4 cl jus d'ananas", "1,5 cl sirop de sucre"]
+  },
+  {
+    letter: "K",
+    name: "Kir Royal",
+    ingredients: ["15 cl champagne ou crémant", "1 cl crème de cassis", "Flûte à champagne froide"]
+  },
+  {
+    letter: "L",
+    name: "Long Island Iced Tea",
+    ingredients: ["1,5 cl vodka", "1,5 cl tequila", "1,5 cl rhum blanc", "1,5 cl gin", "1,5 cl triple sec", "3 cl jus de citron", "Coca-Cola"]
+  },
+  {
+    letter: "M",
+    name: "Mojito",
+    ingredients: ["5 cl rhum blanc", "3 cl jus de citron vert", "2 cuillères de sucre", "8–10 feuilles de menthe", "Eau gazeuse", "Glaçons pilés"]
+  },
+  {
+    letter: "N",
+    name: "Negroni",
+    ingredients: ["3 cl gin", "3 cl Campari", "3 cl vermouth rouge", "Glaçons", "Zeste d'orange"]
+  },
+  {
+    letter: "O",
+    name: "Old Fashioned",
+    ingredients: ["6 cl bourbon ou rye whiskey", "1 morceau de sucre", "2 traits d'Angostura bitters", "Glaçons", "Zeste d'orange"]
+  },
+  {
+    letter: "P",
+    name: "Piña Colada",
+    ingredients: ["5 cl rhum blanc", "3 cl crème de coco", "10 cl jus d'ananas", "Glaçons pilés", "Ananas & cerise en décoration"]
+  },
+  {
+    letter: "Q",
+    name: "Quarantini",
+    ingredients: ["6 cl gin ou vodka", "1 cl vermouth sec", "3 cl jus de citron", "2 cl sirop de sureau", "Eau gazeuse"]
+  },
+  {
+    letter: "R",
+    name: "Rob Roy",
+    ingredients: ["6 cl scotch whisky", "3 cl vermouth rouge", "2 traits d'Angostura bitters", "Cerise marasquin"]
+  },
+  {
+    letter: "S",
+    name: "Sex on the Beach",
+    ingredients: ["4 cl vodka", "2 cl schnaps à la pêche", "4 cl jus d'orange", "4 cl jus de canneberge", "Glaçons"]
+  },
+  {
+    letter: "T",
+    name: "Tequila Sunrise",
+    ingredients: ["5 cl tequila blanco", "10 cl jus d'orange", "1,5 cl grenadine", "Glaçons", "Tranche d'orange"]
+  },
+  {
+    letter: "U",
+    name: "Upside Down Margarita",
+    ingredients: ["5 cl tequila", "2 cl Cointreau", "3 cl jus de citron vert frais", "Sel sur le bord du verre", "Glaçons"]
+  },
+  {
+    letter: "V",
+    name: "Vesper Martini",
+    ingredients: ["6 cl gin", "2 cl vodka", "1 cl Lillet Blanc", "Zeste de citron", "Verre refroidi"]
+  },
+  {
+    letter: "W",
+    name: "Whisky Sour",
+    ingredients: ["5 cl bourbon", "3 cl jus de citron frais", "2 cl sirop de sucre", "1 blanc d'œuf (optionnel)", "Trait d'Angostura bitters"]
+  },
+  {
+    letter: "X",
+    name: "Xalapa Punch",
+    ingredients: ["6 cl rhum ambré", "3 cl jus de citron vert", "2 cl sirop d'agave", "8 cl thé vert froid", "Feuilles de menthe"]
+  },
+  {
+    letter: "Y",
+    name: "Yellow Bird",
+    ingredients: ["4 cl rhum blanc", "2 cl Galliano", "2 cl triple sec", "2 cl jus de citron vert", "Glaçons"]
+  },
+  {
+    letter: "Z",
+    name: "Zombie",
+    ingredients: ["3 cl rhum blanc", "3 cl rhum ambré", "3 cl rhum brun", "2 cl Falernum", "2 cl jus de citron vert", "2 cl jus d'ananas", "Grenadine", "Absinthe (rinçage)"]
+  }
+];
+
+const grid = document.getElementById('cocktails');
+
+cocktails.forEach(c => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <div class="letter">${c.letter}</div>
+    <div class="cocktail-name">${c.name}</div>
+    <div class="divider"></div>
+    <ul class="ingredients">
+      ${c.ingredients.map(i => `<li>${i}</li>`).join('')}
+    </ul>
+  `;
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>
